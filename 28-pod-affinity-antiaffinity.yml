@@ -17,7 +17,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:
               matchLabels:
-                app: cart
+                app: node-affinity
             topologyKey: kubernetes.io/hostname
       containers:
       - name: nginx
@@ -42,7 +42,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:
               matchLabels:
-                app: cart
+                app: node-affinity
             topologyKey: kubernetes.io/hostname
       containers:
       - name: valkey
