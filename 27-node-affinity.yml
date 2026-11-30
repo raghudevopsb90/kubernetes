@@ -5,7 +5,7 @@ kind: Deployment
 metadata:
   name: node-affinity
 spec:
-  replicas: 3
+  replicas: 2
   selector:
     matchLabels:
       app: node-affinity
@@ -23,12 +23,18 @@ spec:
                 operator: In
                 values: ["a", "b"]
           preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
+          - weight: 50
             preference:
               matchExpressions:
               - key: zone
                 operator: In
                 values: ["b"]
+          - weight: 50
+            preference:
+              matchExpressions:
+              - key: zone
+                operator: In
+                values: ["a"]
       containers:
       - name: nginx
         image: nginx:1.29
